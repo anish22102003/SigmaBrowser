@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIGMA Browser</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Load Outfit font for a premium design -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="theme-system">
+
+  <!-- Main Grid Layout -->
+  <div class="browser-container">
+    
+    <!-- Top Area: Tabs & Navigation -->
+    <header class="browser-header">
+      <!-- Tab Bar (Desktop Layout) -->
+      <div class="desktop-tab-bar" id="desktop-tab-bar">
+        <div class="tabs-list" id="tabs-list">
+          <!-- Active/Inactive Tabs dynamically rendered here -->
+        </div>
+        <button class="icon-button add-tab-btn" id="add-tab-btn" title="Open New Tab">
+          <span>+</span>
+        </button>
+      </div>
+
+      <!-- Main Toolbar -->
+      <div class="main-toolbar">
+        <div class="navigation-controls">
+          <button class="icon-button nav-btn" id="back-btn" title="Back" disabled>
+            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z"/></svg>
+          </button>
+          <button class="icon-button nav-btn" id="forward-btn" title="Forward" disabled>
+            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M4,11V13H16L10.5,18.5L11.92,19.92L19.84,12L11.92,4.08L10.5,5.5L16,11H4Z"/></svg>
+          </button>
+          <button class="icon-button nav-btn" id="reload-btn" title="Reload">
+            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M17.65,6.35C16.2,4.9 14.21,4 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20C15.73,20 18.84,17.45 19.73,14H17.65C16.83,16.33 14.61,18 12,18A6,6 0 0,1 6,12A6,6 0 0,1 12,6C13.66,6 15.14,6.69 16.22,7.78L13,11H21V3L17.65,6.35Z"/></svg>
+          </button>
+          <button class="icon-button nav-btn" id="home-btn" title="Go Home">
+            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M10,20V14H14V20H19V12H22L12,3L2,12H5V20H10Z"/></svg>
+          </button>
+        </div>
+
+        <!-- Address Bar Container -->
+        <div class="address-bar-wrapper">
+          <div class="address-bar">
+            <!-- Loading Indicator Progress Bar overlay -->
+            <div class="loading-progress-bar" id="loading-progress-bar"></div>
+            
+            <div class="ssl-indicator" id="ssl-indicator" title="Security Status">
+              <svg class="secure-icon" viewBox="0 0 24 24" id="secure-icon"><path fill="currentColor" d="M18,8H17V6A5,5 0 0,0 7,6V8H6A2,2 0 0,0 4,10V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V10A2,2 0 0,0 18,8M9,6A3,3 0 0,1 15,6V8H9V6M18,20H6V10H18V20M12,13A1.5,1.5 0 0,0 10.5,14.5C10.5,15.13 10.88,15.68 11.43,15.91L10.75,18H13.25L12.57,15.91C13.12,15.68 13.5,15.13 13.5,14.5A1.5,1.5 0 0,0 12,13Z"/></svg>
+              <svg class="insecure-icon" viewBox="0 0 24 24" id="insecure-icon" style="display:none;"><path fill="currentColor" d="M12,17C12.55,17 13,16.55 13,16C13,15.45 12.55,15 12,15C11.45,15 11,15.45 11,16C11,16.55 11.45,17 12,17M12,9C11.45,9 11,9.45 11,10V13C11,13.55 11.45,14 12,14C12.55,14 13,13.55 13,13V10C13,9.45 12.55,9 12,9M12,2C6.48,2 2,6.48 2,12C2,17.52 6.48,22 12,22C17.52,22 22,17.52 22,12C22,6.48 17.52,2 12,2M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20Z"/></svg>
+            </div>
+            
+            <img class="page-favicon" id="page-favicon" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2364748B'><path d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z'/></svg>" alt="">
+            
+            <input type="text" id="url-input" placeholder="Search Google or enter web address" autocomplete="off">
+            
+            <div class="address-actions">
+              <button class="icon-button addr-btn" id="bookmark-btn" title="Bookmark this page">
+                <svg viewBox="0 0 24 24" id="bookmark-icon-empty"><path fill="currentColor" d="M12.1,18.55L12,18.5L11.9,18.55L5,22V4H19V22L12.1,18.55M5,2H19A2,2 0 0,1 21,4V24L12,20L3,24V4C3,2.89 3.89,2 5,2Z"/></svg>
+                <svg viewBox="0 0 24 24" id="bookmark-icon-filled" style="display:none;"><path fill="#F59E0B" d="M12,17.27L18.18,21L16.54,13.97L22,9.24L14.81,8.62L12,2L9.19,8.62L2,9.24L7.45,13.97L5.82,21L12,17.27Z"/></svg>
+              </button>
+              
+              <button class="icon-button addr-btn" id="shield-btn" title="SIGMA Shield Exceptions">
+                <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4M12,6V12H17V14H10V6H12Z" style="display:none;"/><path fill="currentColor" d="M12,1L3,5V11C3,16.55 6.84,21.74 12,23C17.16,21.74 21,16.55 21,11V5L12,1M12,3L19,6.1V11C19,15.28 16.03,19.29 12,20.9C7.97,19.29 5,15.28 5,11V6.1L12,3M12,7A3,3 0 0,0 9,10H11A1,1 0 0,1 12,9A1,1 0 0,1 13,10C13,12 10,11.75 10,15H14C14,13 17,12.75 17,10A3,3 0 0,0 12,7M11,16V18H13V16H11Z" id="shield-icon-active"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-controls">
+          <!-- Detected Media Downloader Button -->
+          <button class="icon-button toolbar-btn hide" id="media-detect-btn" title="Detected Media on Page" style="color: var(--accent-color);">
+            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M17,10.5V7A1,1 0 0,0 16,6H4A1,1 0 0,0 3,7V17A1,1 0 0,0 4,18H16A1,1 0 0,0 17,17V13.5L21,17.5V6.5L17,10.5Z"/></svg>
+            <span class="toolbar-badge hide" id="media-badge-count-toolbar">0</span>
+          </button>
+
+          <button class="icon-button toolbar-btn" id="dl-manager-btn" title="Downloads Manager">
+            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M5,20H19V18H5M19,9H15V3H9V9H5L12,16L19,9Z"/></svg>
+            <span class="toolbar-badge hide" id="dl-badge-count">0</span>
+          </button>
+          
+          <button class="icon-button toolbar-btn" id="menu-btn" title="Main Menu">
+            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12,16A2,2 0 0,1 14,18A2,2 0 0,1 12,20A2,2 0 0,1 10,18A2,2 0 0,1 12,16M12,10A2,2 0 0,1 14,12A2,2 0 0,1 12,14A2,2 0 0,1 10,12A2,2 0 0,1 12,10M12,4A2,2 0 0,1 14,6A2,2 0 0,1 12,8A2,2 0 0,1 10,6A2,2 0 0,1 12,4Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Workspace -->
+    <main class="browser-content">
+      
+      <!-- The element targeted by ResizeObserver in app.js -->
+      <div class="web-content-container" id="web-content-container">
+        <!-- Chromium WebContentsView resides here (rendered directly on top by main process bounds coordination) -->
+      </div>
+
+      <!-- Built-in Premium Home Page (shown when active url is "home" or blank) -->
+      <div class="homepage-overlay" id="homepage-overlay">
+        <div class="homepage-content">
+          <div class="logo-area">
+            <h1 class="logo-text">SIGMA <span>Browser</span></h1>
+            <p class="logo-tagline">Real-time media detection & native high-speed downloader</p>
+          </div>
+          
+          <!-- Home Search Box -->
+          <div class="search-box-wrapper">
+            <input type="text" id="home-search-input" placeholder="Search the web or enter site address...">
+            <button class="search-submit-btn" id="home-search-btn">
+              <svg viewBox="0 0 24 24"><path fill="currentColor" d="M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z"/></svg>
+            </button>
+          </div>
+
+          <!-- Quick Links Grid -->
+          <div class="quick-links-section">
+            <h3>Quick Links</h3>
+            <div class="quick-links-grid" id="quick-links-grid">
+              <!-- Quick links dynamically generated -->
+            </div>
+          </div>
+
+          <!-- Privacy Dashboard Grid -->
+          <div class="dashboard-section">
+            <h3>Privacy Protection & Statistics</h3>
+            <div class="dashboard-grid">
+              <div class="dash-card">
+                <div class="dash-icon shield-green">
+                  <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12,1L3,5V11C3,16.55 6.84,21.74 12,23C17.16,21.74 21,16.55 21,11V5L12,1M12,3L19,6.1V11C19,15.28 16.03,19.29 12,20.9C7.97,19.29 5,15.28 5,11V6.1L12,3M12,7A3,3 0 0,0 9,10H11A1,1 0 0,1 12,9A1,1 0 0,1 13,10C13,12 10,11.75 10,15H14C14,13 17,12.75 17,10A3,3 0 0,0 12,7M11,16V18H13V16H11Z"/></svg>
+                </div>
+                <div class="dash-info">
+                  <span class="dash-number" id="stats-ads-blocked">0</span>
+                  <span class="dash-label">Ads Blocked Today</span>
+                </div>
+              </div>
+              <div class="dash-card">
+                <div class="dash-icon tracker-orange">
+                  <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12,2C13,2 14,2.24 14.9,2.69C15.8,3.14 16.6,3.77 17.2,4.56C17.8,5.34 18.26,6.26 18.5,7.27L20.4,6.77L20.9,8.71L19,9.21C19,9.6 19,10 19,10.4C19,12.23 18.28,13.93 17.1,15.21L18.41,16.52L17,17.93L15.69,16.62C14.41,17.8 12.71,18.5 10.88,18.5H10.4L10.9,20.4L8.96,20.9L8.46,19C7.45,18.76 6.53,18.3 5.75,17.7C4.97,17.1 4.34,16.3 3.89,15.4C3.44,14.5 3.2,13.5 3.2,12.5C3.2,10.5 4,8.69 5.38,7.38L4.07,6.07L5.49,4.66L6.8,5.97C8.11,4.59 9.92,3.8 11.92,3.8C11.95,3.8 12,3.8 12.03,3.8V2M11.92,5.8C10.46,5.8 9.13,6.38 8.16,7.35C7.19,8.32 6.61,9.65 6.61,11.11C6.61,12.57 7.19,13.9 8.16,14.87C9.13,15.84 10.46,16.42 11.92,16.42C13.38,16.42 14.71,15.84 15.68,14.87C16.65,13.9 17.23,12.57 17.23,11.11C17.23,9.65 16.65,8.32 15.68,7.35C14.71,6.38 13.38,5.8 11.92,5.8M11.92,8.8A2.31,2.31 0 0,1 14.23,11.11A2.31,2.31 0 0,1 11.92,13.42A2.31,2.31 0 0,1 9.61,11.11A2.31,2.31 0 0,1 11.92,8.8Z"/></svg>
+                </div>
+                <div class="dash-info">
+                  <span class="dash-number" id="stats-trackers-blocked">0</span>
+                  <span class="dash-label">Trackers Blocked Today</span>
+                </div>
+              </div>
+              <div class="dash-card">
+                <div class="dash-icon media-red">
+                  <svg viewBox="0 0 24 24"><path fill="currentColor" d="M17,10.5V7A1,1 0 0,0 16,6H4A1,1 0 0,0 3,7V17A1,1 0 0,0 4,18H16A1,1 0 0,0 17,17V13.5L21,17.5V6.5L17,10.5Z"/></svg>
+                </div>
+                <div class="dash-info">
+                  <span class="dash-number" id="stats-total-blocked">0</span>
+                  <span class="dash-label">Total Requests Blocked</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recently Visited Sites Section -->
+          <div class="recent-sites-section" id="recent-sites-section">
+            <h3>Recently Visited</h3>
+            <div class="recent-sites-grid" id="recent-sites-grid">
+              <!-- Render cards dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- FLOATING RED DOWNLOAD BUTTON -->
+      <div class="floating-download-btn animate-pop" id="floating-download-btn" style="display:none;" draggable="true">
+        <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4M11,8H13V12H16L12,16L8,12H11V8Z"/></svg>
+        <span class="badge" id="media-badge-count">0</span>
+      </div>
+
+    </main>
+
+    <!-- Dropdown Menu -->
+    <div class="dropdown-menu" id="dropdown-menu">
+      <button class="menu-item" id="menu-bookmarks-btn">Bookmarks</button>
+      <button class="menu-item" id="menu-history-btn">History</button>
+      <div class="menu-divider"></div>
+      <button class="menu-item" id="menu-private-btn">New Private Tab</button>
+      <button class="menu-item" id="menu-settings-btn">Settings</button>
+    </div>
+
+    <!-- Shield Statistics Popover -->
+    <div class="shield-popover" id="shield-popover">
+      <div class="shield-popover-header">
+        <h4>SIGMA SHIELD</h4>
+        <span class="badge shield-status-badge" id="shield-status-badge">PROTECTION ON</span>
+      </div>
+      <div class="shield-stats-summary">
+        <div class="stat-line">
+          <span>Ads Blocked</span>
+          <span class="stat-num" id="shield-ads-count">0</span>
+        </div>
+        <div class="stat-line">
+          <span>Trackers Blocked</span>
+          <span class="stat-num" id="shield-trackers-count">0</span>
+        </div>
+        <div class="stat-line">
+          <span>Total Requests Blocked</span>
+          <span class="stat-num" id="shield-requests-count">0</span>
+        </div>
+      </div>
+      <div class="shield-actions">
+        <button class="action-button-outlined" id="shield-site-toggle">Disable for this site</button>
+        <button class="action-button-outlined" id="shield-global-toggle">Turn Off Globally</button>
+      </div>
+    </div>
+
+    <!-- BOTTOM SHEET: Media Selection Sheet -->
+    <div class="dimmed-overlay" id="media-sheet-overlay">
+      <div class="bottom-sheet" id="media-sheet">
+        <div class="sheet-header">
+          <div class="sheet-title-area">
+            <h2>Select Video</h2>
+            <span class="sheet-subtitle">Detected accessible media resources</span>
+          </div>
+          <button class="sheet-select-all" id="sheet-select-all-btn">SELECT ALL</button>
+        </div>
+        
+        <div class="media-items-list" id="media-sheet-list">
+          <!-- Populated dynamically via media-sheet.js -->
+        </div>
+
+        <div class="sheet-actions">
+          <button class="btn btn-close" id="media-sheet-close">✕ Close</button>
+          <button class="btn btn-download btn-disabled" id="media-sheet-download" disabled>↓ Download Selected</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL OVERLAY: Downloads Manager (Progress & Finished) -->
+    <div class="side-panel-overlay" id="dl-manager-overlay">
+      <div class="side-panel" id="dl-manager-panel">
+        <div class="panel-header">
+          <h2>Downloads</h2>
+          <button class="icon-button close-panel-btn" id="dl-close-btn">
+            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z"/></svg>
+          </button>
+        </div>
+        
+        <!-- Navigation tabs in Downloads Manager -->
+        <nav class="panel-nav">
+          <button class="panel-tab-btn active" id="tab-btn-progress">Progress</button>
+          <button class="panel-tab-btn" id="tab-btn-finished">Finished</button>
+        </nav>
+
+        <!-- Progress/Active Section -->
+        <div class="panel-content-tab active" id="dl-tab-content-progress">
+          <div class="downloads-list" id="progress-downloads-list">
+            <!-- Render active downloads here -->
+            <div class="empty-state">No active downloads</div>
+          </div>
+        </div>
+
+        <!-- Finished Section -->
+        <div class="panel-content-tab" id="dl-tab-content-finished">
+          <div class="downloads-list" id="finished-downloads-list">
+            <!-- Render completed downloads here -->
+            <div class="empty-state">No completed downloads</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL OVERLAY: Bookmarks Manager -->
+    <div class="side-panel-overlay" id="bookmarks-overlay">
+      <div class="side-panel">
+        <div class="panel-header">
+          <h2>Bookmarks</h2>
+          <button class="icon-button close-panel-btn" id="bookmarks-close-btn">
+            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z"/></svg>
+          </button>
+        </div>
+        <div class="panel-search-bar">
+          <input type="text" id="bookmarks-search" placeholder="Search bookmarks...">
+        </div>
+        <div class="panel-scroll-content" id="bookmarks-list">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL OVERLAY: Browsing History -->
+    <div class="side-panel-overlay" id="history-overlay">
+      <div class="side-panel">
+        <div class="panel-header">
+          <h2>History</h2>
+          <button class="icon-button close-panel-btn" id="history-close-btn">
+            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z"/></svg>
+          </button>
+        </div>
+        <div class="panel-actions-toolbar">
+          <button class="btn btn-danger-outlined btn-sm" id="clear-all-history-btn">Clear All History</button>
+        </div>
+        <div class="panel-search-bar">
+          <input type="text" id="history-search" placeholder="Search browsing history...">
+        </div>
+        <div class="panel-scroll-content" id="history-list">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL OVERLAY: Settings -->
+    <div class="side-panel-overlay" id="settings-overlay">
+      <div class="side-panel settings-panel">
+        <div class="panel-header">
+          <h2>Settings</h2>
+          <button class="icon-button close-panel-btn" id="settings-close-btn">
+            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z"/></svg>
+          </button>
+        </div>
+        
+        <div class="panel-scroll-content settings-scroll">
+          
+          <!-- GENERAL SECTION -->
+          <div class="settings-section">
+            <h3>General</h3>
+            <div class="setting-item">
+              <div class="setting-label-area">
+                <span class="setting-title">Startup Page</span>
+                <span class="setting-description">Define default startup homepage</span>
+              </div>
+              <input type="text" class="setting-input" id="setting-homepage" value="home">
+            </div>
+            <div class="setting-item">
+              <div class="setting-label-area">
+                <span class="setting-title">Search Engine</span>
+                <span class="setting-description">Default web search engine</span>
+              </div>
+              <select class="setting-select" id="setting-search-engine">
+                <option value="Google">Google</option>
+                <option value="Bing">Bing</option>
+                <option value="Yahoo">Yahoo</option>
+                <option value="DuckDuckGo">DuckDuckGo</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- PRIVACY & SECURITY SECTION -->
+          <div class="settings-section">
+            <h3>Privacy & AdBlocker</h3>
+            <div class="setting-item">
+              <div class="setting-label-area">
+                <span class="setting-title">SIGMA Shield Active</span>
+                <span class="setting-description">Block known advertisements and popups</span>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="setting-adblock-toggle" checked>
+                <span class="slider"></span>
+              </label>
+            </div>
+            
+            <div class="setting-item">
+              <div class="setting-label-area">
+                <span class="setting-title">Tracker Block active</span>
+                <span class="setting-description">Block analytics request and tracking pixels</span>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="setting-trackerblock-toggle" checked>
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="setting-item">
+              <div class="setting-label-area">
+                <span class="setting-title">Send "Do Not Track"</span>
+                <span class="setting-description">Add DNT headers to requests</span>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="setting-dnt-toggle" checked>
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="setting-item-column">
+              <span class="setting-title">Update Rules Lists</span>
+              <span class="setting-description">Manually pull down StevenBlack rules hosts file</span>
+              <div class="settings-action-row">
+                <button class="btn btn-sm btn-primary" id="update-filters-btn">Update Filters Now</button>
+                <span class="status-msg" id="filter-update-status"></span>
+              </div>
+            </div>
+
+            <div class="setting-item-column">
+              <span class="setting-title">Clear Browsing Data</span>
+              <div class="clear-data-grid">
+                <label class="chk-label"><input type="checkbox" id="clear-opt-history" checked> History</label>
+                <label class="chk-label"><input type="checkbox" id="clear-opt-cookies" checked> Cookies</label>
+                <label class="chk-label"><input type="checkbox" id="clear-opt-cache" checked> Cache</label>
+                <label class="chk-label"><input type="checkbox" id="clear-opt-site-data"> Site data</label>
+                <label class="chk-label"><input type="checkbox" id="clear-opt-downloads" checked> Download history</label>
+                <label class="chk-label"><input type="checkbox" id="clear-opt-bookmarks"> Bookmarks</label>
+              </div>
+              <button class="btn btn-danger-outlined btn-sm" id="clear-browsing-data-btn">Clear Selected Data</button>
+            </div>
+          </div>
+
+          <!-- MEDIA CAPTURE SECTION -->
+          <div class="settings-section">
+            <h3>Media Capture</h3>
+            <div class="setting-item">
+              <div class="setting-label-area">
+                <span class="setting-title">Enable Detection</span>
+                <span class="setting-description">Snoop media files in network streams</span>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="setting-media-detect" checked>
+                <span class="slider"></span>
+              </label>
+            </div>
+            
+            <div class="setting-item">
+              <div class="setting-label-area">
+                <span class="setting-title">Show Floating Button</span>
+                <span class="setting-description">Display circular RED button on media detection</span>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="setting-show-float" checked>
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="setting-item">
+              <div class="setting-label-area">
+                <span class="setting-title">Detect HTML5 Video</span>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="setting-detect-video" checked>
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="setting-item">
+              <div class="setting-label-area">
+                <span class="setting-title">Detect HTML5 Audio</span>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="setting-detect-audio" checked>
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <!-- DOWNLOADS SECTION -->
+          <div class="settings-section">
+            <h3>Downloads</h3>
+            <div class="setting-item-column">
+              <span class="setting-title">Download Path</span>
+              <div class="settings-action-row">
+                <input type="text" class="setting-input flex-grow" id="setting-dl-folder" readonly>
+                <button class="btn btn-sm btn-outlined" id="change-dl-folder-btn">Browse</button>
+              </div>
+            </div>
+
+            <div class="setting-item">
+              <div class="setting-label-area">
+                <span class="setting-title">Ask where to save files</span>
+                <span class="setting-description">Prompt with save dialog for every media download</span>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="setting-ask-save">
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="setting-item">
+              <div class="setting-label-area">
+                <span class="setting-title">Show Notifications</span>
+                <span class="setting-description">Notify when downloads start/complete</span>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="setting-dl-notify" checked>
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <!-- APPEARANCE SECTION -->
+          <div class="settings-section">
+            <h3>Appearance</h3>
+            <div class="setting-item">
+              <div class="setting-label-area">
+                <span class="setting-title">Theme</span>
+                <span class="setting-description">Select color interface option</span>
+              </div>
+              <select class="setting-select" id="setting-theme">
+                <option value="light">Light Mode</option>
+                <option value="dark">Dark Mode</option>
+                <option value="system">System Preference</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- ADVANCED SECTION -->
+          <div class="settings-section">
+            <h3>Advanced</h3>
+            <div class="setting-item-column">
+              <span class="setting-title">Developer Tools</span>
+              <span class="setting-description">Open devtools console for debugging UI elements</span>
+              <button class="btn btn-sm btn-outlined" id="open-devtools-btn">Open DevTools</button>
+            </div>
+          </div>
+
+          <!-- ADMIN DETAILS SECTION -->
+          <div class="settings-section">
+            <h3>Developer Info</h3>
+            <div class="setting-item-column" style="gap: 8px;">
+              <span class="setting-title" style="font-weight: 600; font-size: 13px;">Anish Kumar Biswas</span>
+              <span class="setting-description" style="font-size: 10.5px;">
+                Gmail: <a href="#" onclick="window.electronAPI.navigateActiveTab('mailto:anishkumarbiswas2003@gmail.com'); return false;" style="color: var(--accent-color); text-decoration: none; font-weight: 500;">anishkumarbiswas2003@gmail.com</a>
+              </span>
+              <span class="setting-description" style="font-size: 10.5px;">
+                LinkedIn: <a href="#" onclick="window.electronAPI.navigateActiveTab('https://www.linkedin.com/in/anish-biswas-892878332?utm_source=share_via&utm_content=profile&utm_medium=member_android'); return false;" style="color: var(--accent-color); text-decoration: none; font-weight: 500;">Anish Biswas Profile</a>
+              </span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- NOTIFICATION SYSTEM -->
+    <div class="notification-container" id="notification-container">
+      <!-- Generated dynamically -->
+    </div>
+
+  </div>
+
+  <!-- Load Renderer Components -->
+  <script src="components/toolbar.js"></script>
+  <script src="components/tabs.js"></script>
+  <script src="components/media-popup.js"></script>
+  <script src="components/media-sheet.js"></script>
+  <script src="components/download-manager.js"></script>
+  <script src="components/settings.js"></script>
+  <script src="components/bookmarks.js"></script>
+  <script src="components/history.js"></script>
+  <script src="components/shield.js"></script>
+
+  <!-- Load Renderer Main Script -->
+  <script src="app.js"></script>
+</body>
+</html>

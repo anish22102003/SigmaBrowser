@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+
+# Production builds
+dist/
+
+# Outputs and user test files
+Downloads_Output/
+*.mp4
+.test_write_*
+
+# OS metadata
+.DS_Store
+Thumbs.db
